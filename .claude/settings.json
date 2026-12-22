@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Bash(git reset --hard*)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git -C * clean -*)",
+      "Bash(git stash drop*)",
+      "Bash(git -C * stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git restore *)",
+      "Bash(git checkout -- *)",
+      "Bash(git -C * checkout -- *)",
+      "Bash(git checkout .)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main*)",
+      "Bash(*vercel deploy*)",
+      "Bash(*vercel --prod*)",
+      "Bash(*vercel promote*)",
+      "mcp__*__create_deployment",
+      "mcp__*__request_promote",
+      "mcp__*__request_rollback",
+      "Bash(*reset-memory*)",
+      "Bash(*reset-agent-memory*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge*)",
+      "Bash(*gh pr merge *)",
+      "Bash(*gh api *merge*)",
+      "Bash(*db:migrate*)",
+      "Bash(*node*scripts/migrate.mjs*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/on-stop.sh",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
