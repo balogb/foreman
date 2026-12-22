@@ -1,0 +1,10 @@
+# Files that decide what passes, or that can do damage. Owner reviews are not
+# required while one person works here; this marks what needs a careful look.
+/.github/ @balogb
+/scripts/check.sh @balogb
+/REVIEW.md @balogb
+/.claude/ @balogb
+/db-migrations/ @balogb
+/middleware.ts @balogb
+/lib/operator-key.ts @balogb
+/package.json @balogb
